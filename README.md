@@ -29,7 +29,7 @@ Preview
 
 ---
 
-## 📖 About MyDiskly v1.2.0-hotfix
+##  About MyDiskly v1.2.0-hotfix
 
 **MyDiskly** is a high-performance Windows desktop storage telemetry, hardware-aware shredding, and maintenance suite built **100% in pure native Rust** (`eframe` / `egui 0.29` with native Glow Win32 hardware acceleration).
 
@@ -57,19 +57,19 @@ Designed specifically for Windows 10 and Windows 11 (including debloated and cus
 
 ---
 
-## ⚡ Key Highlights of v1.2.0-hotfix
+##  Key Highlights of v1.2.0-hotfix
 
-### 1. 🛡️ Hardware-Aware Zero-TBW File Deallocation (`shredder.rs`)
+### 1.  Hardware-Aware Zero-TBW File Deallocation (`shredder.rs`)
 * **Physical Seek-Penalty Query (Cached in RAM):** Opens Win32 volume handle (`\\.\C:`) and queries `IOCTL_STORAGE_QUERY_PROPERTY` (`StorageDeviceSeekPenaltyProperty`), caching the `DriveMedium` per drive letter (`OnceLock<Mutex<HashMap<char, DriveMedium>>>`).
 * **Strict Separation: File Shredder (`wipe_file_safe`) vs. Routine Cache Cleaner (`deallocate_cache_file`):**
   - **Routine Cache Cleaner (`deallocate_cache_file`):** Clears `Read-Only` attributes and executes fast metadata unlink (`std::fs::remove_file`), allowing `ntfs.sys` to dispatch batch asynchronous `DeleteNotify` (TRIM) in milliseconds with **0-Byte TBW** and zero `FlushFileBuffers` stalls across tens of thousands of small cache files.
   - **File Shredder (`wipe_file_safe`):** Locks out multi-pass overwrites on SSDs. For **MFT-Resident files ($\le 1024$ bytes — 1 NTFS MFT Record)**, scrubs the inline `$DATA` attribute with a 1-pass `0x00` write + `file.sync_all()`. For **Non-Resident files ($> 1024$ bytes)**, issues `FSCTL_FILE_LEVEL_TRIM` (with mandatory 4-byte `FILE_LEVEL_TRIM_OUTPUT` buffer) **before** `file.set_len(0)`.
 
-### 2. 🔄 Defender-Safe Atomic Self-Updater (`updater.rs`)
+### 2.  Defender-Safe Atomic Self-Updater (`updater.rs`)
 * **Windows Defender (`MsMpEng.exe`) Contention Defense:** Applies a **5-retry loop with 250ms backoff** when swapping `mydiskly.exe.new` -> `mydiskly.exe`.
 * **Same-Volume Atomic Rename & Fail-Safe Rollback:** Stages replacement binaries on the exact same volume and automatically restores `mydiskly.exe.bak` if replacement fails.
 
-### 3. 🧹 5-Category Holistic Device Cache Engine (`cache_scanner.rs`)
+### 3.  5-Category Holistic Device Cache Engine (`cache_scanner.rs`)
 * **5 Collapsible Windows 11 Settings-Style Categories:**
   1. **`1. Windows OS System` (Open by Default):** Windows Temp (`%TEMP%`, `C:\Windows\Temp`), Windows Update (`SoftwareDistribution\Download`), Recycle Bin, **Microsoft Office 365 / 16.0** (`OfficeFileCache`, `Wef`), **WPS Office** (`office6\cache`, `addons\cef\cache`), and Windows Explorer Thumbnail Cache (`PerformanceGuard`).
   2. **`2. Web Browser`:** **Brave**, **Google Chrome**, **Microsoft Edge**, **Mozilla Firefox**, **Opera & Opera GX**, **Vivaldi**, and **Tor Browser** (`profile.default\cache2`).
@@ -85,7 +85,7 @@ Designed specifically for Windows 10 and Windows 11 (including debloated and cus
 
 ---
 
-## 📊 Version History & Evolution Table
+##  Version History & Evolution Table
 
 | Version | Release Tier | Key Engineering Milestones & Features |
 | :--- | :--- | :--- |
@@ -95,7 +95,7 @@ Designed specifically for Windows 10 and Windows 11 (including debloated and cus
 
 ---
 
-## 🏛️ System Architecture
+##  System Architecture
 
 ### 1. Hardware-Aware File Sanitization Pipeline
 ```
